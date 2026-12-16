@@ -1,0 +1,6 @@
+.env*
+portfolio.db*
+media/
+.agents/
+.aws/
+.codex/
