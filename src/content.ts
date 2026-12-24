@@ -1,12 +1,15 @@
 export const homeContent = {
-  architectName: 'Architect',
+  architectName: 'Loai Alashkar',
+  professionalTitle: 'Senior Building Architect',
   heroTitle: 'Architecture\nin Abu Dhabi',
   heroDescription: 'Contemporary architecture rooted in the climate, materials, and culture of Abu Dhabi.',
   workTitle: 'Selected Projects',
   aboutTitle: 'An architecture of place.',
   aboutDescription: 'The portfolio explores how daylight, shade, and local materials can shape spaces for everyday life.',
   contactTitle: 'Let’s talk about your project.',
-  contactEmail: 'hello@example.com',
+  contactEmail: 'loaialashkar@gmail.com',
+  contactPhone: '+971 50 947 3307',
+  contactLocation: 'Abu Dhabi, United Arab Emirates (UAE)',
 }
 
 export const sampleServices = [

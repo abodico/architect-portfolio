@@ -9,12 +9,21 @@ export function projectImage(image?: Media | number | null) {
     : null
 }
 
+function Brand({ name }: { name: string }) {
+  return (
+    <Link className="brand" href="/">
+      <Image src="/loai-alashkar.svg" width={46} height={40} alt="" />
+      <span>{name}</span>
+    </Link>
+  )
+}
+
 function Header({ name }: { name: string }) {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header frame">
-        <Link className="brand" href="/">{name}</Link>
+        <Brand name={name} />
         <nav aria-label="Primary">
           <Link href="/#work">Work</Link>
           <Link href="/#about">About</Link>
@@ -40,6 +49,7 @@ export function Homepage({ home, projects }: { home: Home; projects: Project[] }
       <main className="frame" id="main-content" tabIndex={-1}>
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
+            {home.professionalTitle && <div className="role">{home.professionalTitle}</div>}
             <h1 id="hero-title">{home.heroTitle}</h1>
             <p>{home.heroDescription}</p>
             <a className="text-link" href="#work">View projects</a>
@@ -137,11 +147,15 @@ export function Homepage({ home, projects }: { home: Home; projects: Project[] }
           <p className="eyebrow">Contact</p>
           <div>
             <h2 id="contact-title">{home.contactTitle}</h2>
-            {home.contactEmail && <a className="email" href={'mailto:' + home.contactEmail}>{home.contactEmail}</a>}
+            <address className="contact-details">
+              {home.contactEmail && <a href={'mailto:' + home.contactEmail}>{home.contactEmail}</a>}
+              {home.contactPhone && <a href={'tel:' + home.contactPhone.replace(/[^+0-9]/g, '')}>{home.contactPhone}</a>}
+              {home.contactLocation && <span>{home.contactLocation}</span>}
+            </address>
           </div>
         </section>
       </main>
-      <footer className="site-footer frame"><span className="brand">{home.architectName}</span></footer>
+      <footer className="site-footer frame"><Brand name={home.architectName} /></footer>
     </>
   )
 }

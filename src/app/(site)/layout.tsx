@@ -3,7 +3,8 @@ import type { ReactNode } from 'react'
 import './styles.css'
 
 export const metadata: Metadata = {
-  title: 'Architecture in Abu Dhabi',
+  icons: { icon: '/loai-alashkar.svg' },
+  title: 'Loai Alashkar | Senior Building Architect in Abu Dhabi',
   description: 'An architectural portfolio exploring materials, climate and place in Abu Dhabi.',
 }
 

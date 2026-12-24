@@ -390,6 +390,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface Home {
   id: number;
   architectName: string;
+  professionalTitle?: string | null;
   heroTitle: string;
   heroDescription: string;
   heroImage?: (number | null) | Media;
@@ -433,6 +434,8 @@ export interface Home {
     | null;
   contactTitle: string;
   contactEmail?: string | null;
+  contactPhone?: string | null;
+  contactLocation?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -443,6 +446,7 @@ export interface Home {
  */
 export interface HomeSelect<T extends boolean = true> {
   architectName?: T;
+  professionalTitle?: T;
   heroTitle?: T;
   heroDescription?: T;
   heroImage?: T;
@@ -480,6 +484,8 @@ export interface HomeSelect<T extends boolean = true> {
       };
   contactTitle?: T;
   contactEmail?: T;
+  contactPhone?: T;
+  contactLocation?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;

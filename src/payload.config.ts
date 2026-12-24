@@ -21,6 +21,7 @@ const authenticated: Access = ({ req }) => Boolean(req.user)
 
 const homeFields: Field[] = [
   { name: 'architectName', type: 'text', required: true, defaultValue: homeContent.architectName },
+  { name: 'professionalTitle', type: 'text', defaultValue: homeContent.professionalTitle },
   { name: 'heroTitle', type: 'textarea', required: true, defaultValue: homeContent.heroTitle },
   { name: 'heroDescription', type: 'textarea', required: true, defaultValue: homeContent.heroDescription },
   { name: 'heroImage', type: 'upload', relationTo: 'media' },
@@ -81,6 +82,8 @@ const homeFields: Field[] = [
   },
   { name: 'contactTitle', type: 'text', required: true, defaultValue: homeContent.contactTitle },
   { name: 'contactEmail', type: 'email', defaultValue: homeContent.contactEmail },
+  { name: 'contactPhone', type: 'text', defaultValue: homeContent.contactPhone },
+  { name: 'contactLocation', type: 'text', defaultValue: homeContent.contactLocation },
 ]
 
 export default buildConfig({
