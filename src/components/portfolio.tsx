@@ -1,3 +1,4 @@
+import { ThemeToggle } from './theme-toggle'
 import Image from 'next/image'
 import Link from 'next/link'
 import { sampleServices } from '@/content'
@@ -28,6 +29,7 @@ function Header({ name }: { name: string }) {
           <Link href="/#work">Work</Link>
           <Link href="/#about">About</Link>
           <Link href="/#contact">Contact</Link>
+          <ThemeToggle />
         </nav>
       </header>
     </>
