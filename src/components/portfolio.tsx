@@ -1,3 +1,4 @@
+import { Qualifications } from './qualifications'
 import { ThemeToggle } from './theme-toggle'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -26,8 +27,9 @@ function Header({ name }: { name: string }) {
       <header className="site-header frame">
         <Brand name={name} />
         <nav aria-label="Primary">
-          <Link href="/#work">Work</Link>
-          <Link href="/#about">About</Link>
+          <Link href="/#work">Experience</Link>
+          <Link href="/#education">Education</Link>
+          <Link href="/#registration">Registration</Link>
           <Link href="/#contact">Contact</Link>
           <ThemeToggle />
         </nav>
@@ -52,9 +54,13 @@ export function Homepage({ home, projects }: { home: Home; projects: Project[] }
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
             {home.professionalTitle && <div className="role">{home.professionalTitle}</div>}
-            <h1 id="hero-title">{home.heroTitle}</h1>
+            <h1 id="hero-title">{home.architectName}</h1>
             <p>{home.heroDescription}</p>
-            <a className="text-link" href="#work">View projects</a>
+            <nav className="chapter-index" aria-label="Professional profile">
+              <a href="#work"><span>01</span> Experience &amp; projects</a>
+              <a href="#education"><span>02</span> Education &amp; qualifications</a>
+              <a href="#registration"><span>03</span> Registration &amp; certifications</a>
+            </nav>
           </div>
           <div className="hero-photo">
             <Image {...hero} priority fill sizes="(max-width: 700px) 100vw, 56vw" />
@@ -62,11 +68,13 @@ export function Homepage({ home, projects }: { home: Home; projects: Project[] }
         </section>
 
         <section className="work section" id="work" aria-labelledby="work-title">
-          <div className="section-heading">
-            <h2 id="work-title">{home.workTitle}</h2>
+          <span className="chapter-number">01</span>
+          <h2 id="work-title">Professional Experience &amp; Previous Projects</h2>
+          <div className="section-heading work-heading">
+            <p>{home.workTitle}</p>
             {projects.some((project) => project.isDemo) && <p>Illustrative projects</p>}
           </div>
-          <div className="project-grid">
+          <div className="case-studies">
             {projects.map((project) => {
               const cover = projectImage(project.cover)
               return (
@@ -77,8 +85,13 @@ export function Homepage({ home, projects }: { home: Home; projects: Project[] }
                         <Image {...cover} fill sizes="(max-width: 700px) 100vw, 50vw" />
                       </div>
                     )}
-                    <h3>{project.title}</h3>
-                    <p className="project-meta">{project.category} <span aria-hidden="true">/</span> {project.location}</p>
+                    <div className="case-copy">
+                      <p className="project-meta">{project.category} <span aria-hidden="true">/</span> {project.location}</p>
+                      <h3>{project.title}</h3>
+                      <p>{project.description}</p>
+                      <p className="scope"><strong>Scope of work</strong>{project.role || 'Pending confirmation'}</p>
+                      <span className="text-link">View project ↗</span>
+                    </div>
                   </Link>
                 </article>
               )
@@ -86,6 +99,8 @@ export function Homepage({ home, projects }: { home: Home; projects: Project[] }
             {projects.length === 0 && <p>Projects will be added here.</p>}
           </div>
         </section>
+
+        <Qualifications />
 
         {home.showServices !== false && (
           <section className="section detail-section" id="services" aria-labelledby="services-title">
@@ -176,7 +191,7 @@ export function ProjectPage({ project, architectName }: { project: Project; arch
         </div>
         {cover && <div className="project-cover"><Image {...cover} priority fill sizes="100vw" /></div>}
         <div className="project-description">
-          {project.role && <p className="eyebrow">Role · {project.role}</p>}
+          {project.role && <p className="eyebrow">Scope of work · {project.role}</p>}
           <p>{project.description}</p>
         </div>
         <div className="project-grid">

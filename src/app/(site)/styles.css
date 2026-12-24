@@ -38,7 +38,13 @@ a { color: inherit; }
 .skip-link { position: absolute; z-index: 1; inset: 12px auto auto 16px; padding: 12px 16px; background: var(--paper); transform: translateY(calc(-100% - 24px)); }
 .skip-link:focus { transform: none; }
 .site-header { min-height: 83px; display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; padding-block: 8px; }
-.brand { font: 600 19px/1.2 var(--serif); letter-spacing: 0.19em; text-transform: uppercase; text-decoration: none; overflow-wrap: anywhere; }
+.brand {
+  font: 400 19px/1.2 "Swiss 721", "Swiss 721 BT", "Swis721 BT", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
 .brand { display: inline-flex; gap: 12px; align-items: center; min-height: var(--target-size); min-width: 0; max-width: 100%; }
 .site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(18px, 3vw, 48px); }
 .site-header nav a { display: inline-flex; align-items: center; min-height: var(--target-size); padding-inline: 5px; text-decoration: none; font-size: 15px; }
@@ -167,4 +173,80 @@ h2 { font-size: clamp(35px, 5vw, 58px); letter-spacing: -0.05em; }
 
 @media (max-width: 700px) {
   .achievements-list li { grid-template-columns: 1fr; gap: 8px; }
+}
+
+/* Professional profile */
+.hero-copy { align-self: center; padding-block: clamp(32px, 4vw, 64px); }
+.hero h1 { max-width: 6em; letter-spacing: -.055em; }
+.hero-copy p { margin-block: 20px 30px; max-width: 28ch; }
+.chapter-index a {
+  display: grid;
+  grid-template-columns: 2.4em 1fr auto;
+  align-items: center;
+  min-height: 52px;
+  padding-block: 10px;
+  border-top: 1px solid var(--rule);
+  font-size: clamp(14px, 1.15vw, 18px);
+  text-decoration: none;
+}
+.chapter-index a::after { content: '↓'; color: var(--accent); margin-left: 8px; }
+.chapter-index span, .chapter-number { color: var(--accent); font: 14px/1.5 monospace; }
+.chapter-index a:hover, .case-copy .text-link { color: var(--accent); }
+.chapter-number { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.chapter-number::after { content: ''; height: 1px; width: 64px; background: var(--gold); }
+.work { padding-top: clamp(60px, 7vw, 96px); }
+#work-title { max-width: 23ch; text-wrap: balance; }
+.work-heading { margin: 36px 0 12px; }
+.case-studies .project-card, .credentials {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(22px, 5vw, 84px);
+  border-top: 1px solid var(--rule);
+}
+.case-studies .project-card { padding-block: clamp(24px, 3vw, 48px); }
+.case-studies article:last-child .project-card { padding-bottom: 0; }
+.case-studies .card-photo { aspect-ratio: 1.45; }
+.case-copy { line-height: 1.6; color: var(--muted); }
+.case-copy h3, .records h3 { color: var(--ink); font: 400 clamp(27px, 3vw, 46px)/1.12 var(--serif); letter-spacing: -.04em; }
+.scope { display: grid; gap: 4px; white-space: pre-line; }
+.scope strong { color: var(--ink); font-size: 14px; }
+.credentials { align-items: start; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
+.credentials h2 { font-size: clamp(32px, 4vw, 54px); text-wrap: balance; }
+.preview-note, .record-fields { color: var(--muted); line-height: 1.65; }
+.preview-note { font-size: 14px; margin: 22px 0 0; }
+.records { margin: 0; list-style: none; padding: 0; }
+.records li { position: relative; padding: 0 0 38px 28px; border-left: 1px solid var(--rule); }
+.records li:last-child { padding-bottom: 0; border-color: transparent; }
+.records li::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 3px;
+  width: 9px;
+  height: 9px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.records .role { margin: 0 0 10px; }
+.records h3 { font-size: clamp(26px, 2.5vw, 36px); }
+.record-fields { margin: 8px 0 0; }
+#registration .records { background: var(--stone); padding: clamp(20px, 3vw, 44px); border-top: 2px solid var(--gold); }
+#registration li { border: 0; padding: 0; }
+#registration li + li { border-top: 1px solid var(--rule); padding-top: 24px; margin-top: 24px; }
+#registration li::before { display: none; }
+@media (max-width: 900px) {
+  .site-header nav { flex: 1 1 100%; justify-content: space-between; gap: 4px; }
+  .case-studies .project-card, .credentials { grid-template-columns: minmax(0, 1fr); }
+  .records { padding-left: 6px; }
+}
+@media (max-width: 700px) {
+  .hero h1 { font-size: clamp(52px, 12vw, 76px); }
+  .site-header nav a { padding-inline: 1px; font-size: 13px; }
+  .work-heading p { font-size: 11px; }
+}
+@media (max-width: 400px) {
+  .site-header { position: relative; }
+  .site-header .brand { max-width: calc(100% - 50px); }
+  .theme-toggle { position: absolute; top: 8px; right: 0; }
 }
